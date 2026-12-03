@@ -18,6 +18,16 @@ const navItems: NavItem[] = [
   { label: 'Contact', sectionId: 'contact' },
 ];
 
+const TRACKED_SECTION_IDS = [
+  'hero',
+  'about',
+  'education',
+  'experience',
+  'projects',
+  'skills',
+  'contact',
+] as const;
+
 const NAV_AUTO_HIDE_DELAY = 1500;
 const NAV_TOP_HOVER_HEIGHT = 24;
 
@@ -114,34 +124,62 @@ export default function Navbar({ onNavigate }: NavbarProps) {
   }, [isMobileMenuOpen]);
 
   useEffect(() => {
-    const sections = ['hero', ...navItems.map(({ sectionId }) => sectionId)]
-      .map((sectionId) => document.getElementById(sectionId))
-      .filter((el): el is HTMLElement => el !== null);
+    const sections = TRACKED_SECTION_IDS.map((sectionId) =>
+      document.getElementById(sectionId)
+    ).filter((el): el is HTMLElement => el !== null);
 
     if (!sections.length) {
       return undefined;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntry = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    let frameId: number | null = null;
 
-        if (visibleEntry?.target?.id) {
-          setActiveSection(visibleEntry.target.id);
-        }
-      },
-      {
-        rootMargin: '-25% 0px -45% 0px',
-        threshold: [0.2, 0.35, 0.5, 0.65],
+    const updateActiveSection = () => {
+      frameId = null;
+
+      const maxScrollY = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+
+      if (maxScrollY > 0 && window.scrollY >= maxScrollY - 24) {
+        setActiveSection((prev) => (prev === 'contact' ? prev : 'contact'));
+        return;
       }
-    );
 
-    sections.forEach((section) => observer.observe(section));
+      const anchorY = window.innerHeight * 0.38;
+      let currentId: string = sections[0].id;
+
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= anchorY) {
+          currentId = section.id;
+        } else {
+          break;
+        }
+      }
+
+      setActiveSection((prev) => (prev === currentId ? prev : currentId));
+    };
+
+    const scheduleUpdate = () => {
+      if (frameId !== null) {
+        return;
+      }
+
+      frameId = window.requestAnimationFrame(updateActiveSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
 
     return () => {
-      observer.disconnect();
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+
+      if (frameId !== null) {
+        window.cancelAnimationFrame(frameId);
+      }
     };
   }, []);
 
@@ -407,18 +445,20 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             : 'pointer-events-none -translate-y-full'
         }`}
       >
-        {/* Mobile top mini-brand header */}
-        <div className="mobile-top-brand soft-reveal delay-5 flex items-center justify-between sm:hidden">
+        {/* Mobile top header */}
+        <div className="mobile-top-brand soft-reveal delay-5 flex items-center justify-between px-1 py-1 sm:hidden">
           <Link
             href="/"
             onClick={(event) => handleNavClick(event, 'hero')}
-            className="flex items-center gap-2.5 rounded-full border border-white/10 bg-[#070709]/80 px-3 py-1.5 backdrop-blur-md transition-opacity duration-200 active:scale-95"
+            className="transition-opacity duration-200 hover:opacity-80 active:scale-95"
             aria-label="Millat Hossain home"
           >
-            <Image src={navLogo} alt="" className="h-5 w-auto" priority />
-            <span className="font-display text-xs font-semibold uppercase tracking-wider text-white">
-              Millat Hossain
-            </span>
+            <Image
+              src={navLogo}
+              alt="Millat Hossain home"
+              className="h-8 w-auto"
+              priority
+            />
           </Link>
 
           <a
@@ -426,10 +466,9 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             target="_blank"
             rel="noreferrer"
             onClick={handleResumeClick}
-            className="flex items-center gap-1.5 rounded-full border border-[#DC143C]/40 bg-[#DC143C]/10 px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-wider text-slate-200 transition-colors active:scale-95 hover:border-[#DC143C]"
+            className="rounded-full border border-[#DC143C] px-3.5 py-1.5 font-ui text-[0.65rem] font-medium uppercase tracking-[0.24em] text-[rgba(148,163,184,0.85)] transition-colors duration-200 active:scale-95 hover:text-[#DC143C]"
           >
-            <span>Resume</span>
-            <span className="text-[0.6rem] text-[#ff496d]">PDF</span>
+            Resume
           </a>
         </div>
 
