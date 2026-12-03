@@ -201,7 +201,7 @@ export const EDUCATION: EducationItem[] = [
     institution: 'UNITED INTERNATIONAL UNIVERSITY',
     duration: '2020 - 2024',
     CGPA: '3.65',
-    location: 'Madani Avenue, Dhaka, ',
+    location: 'Madani Avenue, Dhaka',
     achivement:
       'Received Academic Scholarship (Scholarship Award | BSCSE) in several trimesters for excellent results',
   },
@@ -210,13 +210,13 @@ export const EDUCATION: EducationItem[] = [
     institution: 'ABDUL KADIR MOLLAH CITY COLLEGE ',
     duration: '2015 - 2017',
     group: 'Science',
-    location: 'Narsingdi,Dhaka',
+    location: 'Narsingdi, Dhaka',
   },
   {
     degree: 'Secondary School Certificate',
     institution: 'PANCHRUKHI HAZI SHAHEB ALI FAKIR HIGH SCHOOL',
     duration: '2010 - 2015',
-    location: 'Narayanganj,Dhaka',
+    location: 'Narayanganj, Dhaka',
     group: 'Science',
   },
 ];

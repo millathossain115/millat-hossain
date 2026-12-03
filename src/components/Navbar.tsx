@@ -14,6 +14,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   { label: 'About', sectionId: 'about' },
   { label: 'Work', sectionId: 'experience' },
+  { label: 'Projects', sectionId: 'projects' },
   { label: 'Contact', sectionId: 'contact' },
 ];
 
@@ -484,19 +485,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
         aria-label="Mobile Navigation Dock"
         className="mobile-bottom-dock fixed inset-x-0 bottom-6 z-[95] flex justify-center px-4 sm:hidden pointer-events-none"
       >
-        <div className="mobile-dock-pill pointer-events-auto flex items-center gap-1 rounded-full border border-white/12 bg-[#09090b]/85 p-1.5 shadow-[0_16px_48px_rgba(0,0,0,0.75),0_0_28px_rgba(220,20,60,0.14)] backdrop-blur-2xl">
-          <button
-            type="button"
-            onClick={(event) => handleNavClick(event, 'hero')}
-            className={`mobile-dock-btn flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[0.7rem] font-medium uppercase tracking-[0.14em] transition-all duration-300 active:scale-95 ${
-              activeSection === 'hero'
-                ? 'bg-[#DC143C] text-white shadow-[0_0_16px_rgba(220,20,60,0.45)]'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <span>Home</span>
-          </button>
-
+        <div className="mobile-dock-pill pointer-events-auto flex max-w-full items-center gap-1 rounded-full border border-white/12 bg-[#09090b]/85 p-1.5 shadow-[0_16px_48px_rgba(0,0,0,0.75),0_0_28px_rgba(220,20,60,0.14)] backdrop-blur-2xl">
           {navItems.map(({ label, sectionId }) => {
             const isActive = activeSection === sectionId;
 

@@ -59,7 +59,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           </div>
         )}
 
-        <div className="absolute inset-0 bg-gradient-to-t from-transparent via-transparent to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />
 
         <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-3 p-5 sm:p-6 lg:p-7">
           <span className="font-mono text-[0.62rem] font-medium uppercase tracking-[0.2em] text-white/70 sm:text-[0.68rem] lg:text-[0.72rem]">
