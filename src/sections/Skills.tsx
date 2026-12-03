@@ -70,99 +70,105 @@ export default function Skills() {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    if (prefersReducedMotion || !sectionRef.current) return;
+    const section = sectionRef.current;
+    if (prefersReducedMotion || !section) return;
+
+    const headingEl = section.querySelector<HTMLElement>(".skills-heading");
+    const originalHeadingHtml = headingEl?.innerHTML ?? "";
+    let refreshFrameId: number | null = null;
 
     const ctx = gsap.context(() => {
-      const headingEl =
-        sectionRef.current?.querySelector<HTMLElement>(".skills-heading");
       const words = headingEl ? splitWords(headingEl) : [];
-      const divider =
-        sectionRef.current?.querySelector<HTMLElement>(".skills-divider");
-      const subPara =
-        sectionRef.current?.querySelector<HTMLElement>(".skills-sub");
+      const divider = section.querySelector<HTMLElement>(".skills-divider");
+      const subPara = section.querySelector<HTMLElement>(".skills-sub");
       const chips = gsap.utils.toArray<HTMLElement>(
         "[data-skill-chip]",
-        sectionRef.current,
+        section,
       );
 
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top 25%",
+          toggleActions: "play none none reverse",
+          invalidateOnRefresh: true,
+          refreshPriority: -3,
+        },
+      });
+
       if (words.length > 0) {
-        gsap.fromTo(
+        timeline.fromTo(
           words,
           { y: "110%", opacity: 0 },
           {
             y: "0%",
             opacity: 1,
-            stagger: 0.05,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: headingEl,
-              start: "top 88%",
-              end: "top 58%",
-              scrub: 0.5,
-            },
+            duration: 0.85,
+            stagger: 0.08,
+            ease: "power3.out",
           },
+          0,
         );
       }
 
       if (divider) {
-        gsap.fromTo(
+        timeline.fromTo(
           divider,
           { scaleX: 0, opacity: 0 },
           {
             scaleX: 1,
             opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: divider,
-              start: "top 88%",
-              end: "top 65%",
-              scrub: 0.5,
-            },
+            duration: 0.7,
+            ease: "power2.out",
           },
+          0.25,
         );
       }
 
       if (subPara) {
-        gsap.fromTo(
+        timeline.fromTo(
           subPara,
           { opacity: 0, y: 24 },
           {
             opacity: 1,
             y: 0,
+            duration: 0.7,
             ease: "power2.out",
-            scrollTrigger: {
-              trigger: subPara,
-              start: "top 90%",
-              end: "top 65%",
-              scrub: 0.5,
-            },
           },
+          0.35,
         );
       }
 
       if (chips.length > 0) {
-        gsap.fromTo(
+        timeline.fromTo(
           chips,
-          { y: 36, opacity: 0, scale: 0.92 },
+          { y: 32, opacity: 0, scale: 0.92 },
           {
             y: 0,
             opacity: 1,
             scale: 1,
-            stagger: 0.03,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: ".skills-chips",
-              start: "top 90%",
-              end: "top 55%",
-              scrub: 0.5,
-            },
+            duration: 0.65,
+            stagger: { amount: 0.85, from: "start" },
+            ease: "power3.out",
           },
+          0.45,
         );
       }
+
+      refreshFrameId = window.requestAnimationFrame(() => {
+        refreshFrameId = null;
+        ScrollTrigger.refresh();
+      });
     }, sectionRef);
 
     return () => {
+      if (refreshFrameId !== null) {
+        window.cancelAnimationFrame(refreshFrameId);
+      }
       ctx.revert();
+      if (headingEl) {
+        headingEl.innerHTML = originalHeadingHtml;
+      }
     };
   }, []);
 
