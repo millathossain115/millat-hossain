@@ -8,6 +8,9 @@ interface SubmitState {
   message: string;
 }
 
+const fieldBaseClass =
+  'border border-white/12 bg-[linear-gradient(180deg,rgba(18,12,14,0.88),rgba(10,8,10,0.94))] px-4 text-sm text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md outline-none transition-all duration-300 placeholder:text-slate-500 hover:border-white/20 focus:border-[#DC143C]/75 focus:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_0_0_1px_rgba(220,20,60,0.22),0_0_28px_rgba(220,20,60,0.14)]';
+
 export default function ContactForm() {
   const [submitState, setSubmitState] = useState<SubmitState>({
     status: 'idle',
@@ -98,7 +101,7 @@ export default function ContactForm() {
               name="name"
               required
               placeholder="Your Name"
-              className="min-h-13 rounded-[1rem] border border-white/8 bg-[linear-gradient(180deg,rgba(40,40,40,0.92),rgba(32,32,32,0.95))] px-4 text-sm text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-[#DC143C]/75 focus:shadow-[0_0_0_1px_rgba(220,20,60,0.18),0_0_28px_rgba(220,20,60,0.12)]"
+              className={`min-h-13 rounded-[1rem] ${fieldBaseClass}`}
             />
           </label>
 
@@ -109,7 +112,7 @@ export default function ContactForm() {
               name="email"
               required
               placeholder="your@email.com"
-              className="min-h-13 rounded-[1rem] border border-white/8 bg-[linear-gradient(180deg,rgba(40,40,40,0.92),rgba(32,32,32,0.95))] px-4 text-sm text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-[#DC143C]/75 focus:shadow-[0_0_0_1px_rgba(220,20,60,0.18),0_0_28px_rgba(220,20,60,0.12)]"
+              className={`min-h-13 rounded-[1rem] ${fieldBaseClass}`}
             />
           </label>
         </div>
@@ -121,7 +124,7 @@ export default function ContactForm() {
             rows={6}
             required
             placeholder="Tell me about your project or idea"
-            className="min-h-36 resize-none rounded-[1.15rem] border border-white/8 bg-[linear-gradient(180deg,rgba(40,40,40,0.92),rgba(30,30,30,0.96))] px-4 py-4 text-sm text-white outline-none transition-all duration-300 placeholder:text-slate-500 focus:border-[#DC143C]/75 focus:shadow-[0_0_0_1px_rgba(220,20,60,0.18),0_0_28px_rgba(220,20,60,0.12)]"
+            className={`min-h-36 resize-none rounded-[1.15rem] py-4 ${fieldBaseClass}`}
           />
         </label>
 

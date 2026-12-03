@@ -96,3 +96,13 @@ html {
 @import '../styles/gsap.css';
 @import '../styles/reveal.css';
 @import '../styles/App.css';
+
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  [role='button']:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid rgba(255, 73, 109, 0.95);
+    outline-offset: 3px;
+  }
+}
