@@ -20,8 +20,8 @@ if (typeof window !== 'undefined') {
 }
 
 const NAV_SCROLL_OFFSET = -24;
-const SECTION_TRANSITION_ENTER_MS = 220;
-const SECTION_TRANSITION_EXIT_MS = 260;
+const SECTION_TRANSITION_ENTER_MS = 110;
+const SECTION_TRANSITION_EXIT_MS = 140;
 const DESKTOP_QUERY = '(min-width: 1024px)';
 const SECTION_IDS_AFTER_EDUCATION = new Set([
   'experience',
