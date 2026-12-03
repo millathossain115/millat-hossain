@@ -47,7 +47,7 @@ export default function Education() {
                 Academic Record
               </p>
 
-              <h2 className="edu-record-title font-display font-bold uppercase bg-[linear-gradient(180deg,#ff6a70_0%,#dc143c_55%,#ff2f47_100%)] bg-clip-text text-transparent">
+              <h2 className="edu-record-title font-display font-bold uppercase text-[#DC143C]">
                 Education
               </h2>
             </div>

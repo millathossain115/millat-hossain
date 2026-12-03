@@ -64,11 +64,7 @@
   opacity: var(--edu-line-opacity);
   transform: translateY(-50%) scaleY(var(--edu-line-scale));
   transform-origin: center center;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 56, 92, 0.95),
-    rgba(220, 20, 60, 0.42)
-  );
+  background: #dc143c;
 }
 
 .edu-card-rotator {
@@ -100,7 +96,7 @@
 }
 
 .edu-meta strong {
-  color: #ff385c;
+  color: #dc143c;
   font-weight: 600;
 }
 

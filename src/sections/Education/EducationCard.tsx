@@ -30,7 +30,7 @@ export default function EducationCard({ edu, Icon }: EducationCardProps) {
 
         <hr className="edu-card-rule mt-5 border-0 border-t border-white/20" />
 
-        <p className="py-5 text-sm font-mono uppercase tracking-[0.18em] text-[#ff385c] md:text-base">
+        <p className="py-5 text-sm font-mono uppercase tracking-[0.18em] text-[#DC143C] md:text-base">
           {edu.institution}
         </p>
 

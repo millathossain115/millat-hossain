@@ -50,7 +50,7 @@
   display: inline-block;
   font-family: var(--font-display);
   font-size: clamp(3rem, 3.35vw, 4.25rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 0.92;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -76,7 +76,7 @@
   opacity: var(--exp-line-opacity);
   transform: scaleY(var(--exp-line-scale));
   transform-origin: top center;
-  background: rgba(220, 20, 60, 0.7);
+  background: #dc143c;
 }
 
 .exp-work-item {

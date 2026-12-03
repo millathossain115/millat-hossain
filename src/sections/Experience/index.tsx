@@ -33,7 +33,7 @@ export default function Experience() {
           </p>
           <h2 className="exp-heading exp-heading-title">
             <span className="block text-white">Work</span>
-            <span className="block bg-[linear-gradient(180deg,#ff6a70_0%,#dc143c_55%,#ff2f47_100%)] bg-clip-text text-transparent">
+            <span className="block text-[#DC143C]">
               Experience
             </span>
           </h2>
