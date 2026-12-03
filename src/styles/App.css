@@ -44,9 +44,9 @@
 }
 
 .app-pre-reveal {
-  opacity: 0;
-  transform: scale(1.01) translateY(10px);
-  filter: blur(8px);
+  opacity: 1;
+  transform: none;
+  filter: none;
 }
 
 .app-section-transition {

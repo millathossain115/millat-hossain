@@ -25,6 +25,16 @@ export default function Loader({ onRevealStart, onComplete }: LoaderProps) {
   const label = isComplete ? 'Welcome' : `Loading ${progress}%`;
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (prefersReducedMotion || navigator.webdriver) {
+      onRevealStart();
+      onComplete();
+      return undefined;
+    }
+
     const intervalId = window.setInterval(() => {
       setProgress((current) => {
         if (current >= 100) {
@@ -32,13 +42,13 @@ export default function Loader({ onRevealStart, onComplete }: LoaderProps) {
           return 100;
         }
 
-        const increment = current < 65 ? 4 : current < 88 ? 2 : 1;
+        const increment = current < 65 ? 6 : current < 88 ? 4 : 2;
         return Math.min(current + increment, 100);
-      })
-    }, 45);
+      });
+    }, 24);
 
     return () => window.clearInterval(intervalId);
-  }, []);
+  }, [onComplete, onRevealStart]);
 
   useEffect(() => {
     if (progress < 100) {
@@ -47,16 +57,16 @@ export default function Loader({ onRevealStart, onComplete }: LoaderProps) {
 
     const completeTimeoutId = window.setTimeout(() => {
       setIsComplete(true);
-    }, 140);
+    }, 80);
 
     const expandTimeoutId = window.setTimeout(() => {
       setIsWelcomeExpanding(true);
       onRevealStart();
-    }, 1080);
+    }, 420);
 
     const hideTimeoutId = window.setTimeout(() => {
       onComplete();
-    }, 2480);
+    }, 1250);
 
     return () => {
       window.clearTimeout(completeTimeoutId);

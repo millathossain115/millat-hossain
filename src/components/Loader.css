@@ -56,7 +56,7 @@
 
 .portfolio-loader--fade {
   pointer-events: none;
-  animation: loaderFade 1.4s cubic-bezier(0.16, 0.84, 0.2, 1) forwards;
+  animation: loaderFade 0.85s cubic-bezier(0.16, 0.84, 0.2, 1) forwards;
 }
 
 .loader-backdrop,

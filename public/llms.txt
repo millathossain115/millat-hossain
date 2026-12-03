@@ -1,0 +1,28 @@
+# Millat Hossain
+
+> Software Engineer & Full-Stack Developer based in Dhaka, Bangladesh, and a B.Sc. in Computer Science & Engineering (CSE) graduate from United International University (UIU).
+
+- **Website:** https://www.millathossain.me/
+- **Email:** millathossain115@gmail.com
+- **Location:** Dhaka, Bangladesh
+- **Education:** B.Sc. in Computer Science & Engineering, United International University (UIU), 2020–2024 (CGPA 3.65, Academic Merit Scholarship recipient)
+- **Experience:** Undergraduate Grader, United International University (UIU), Summer 2023
+
+## Core Technical Skills
+- **Languages:** JavaScript, TypeScript, Python, Java, HTML5, CSS3
+- **Frameworks & Libraries:** React, Next.js, Node.js, Express.js, Tailwind CSS, Redux
+- **Databases & Backend:** MongoDB, PostgreSQL, MySQL, REST APIs, JWT Auth, Firebase
+- **Tools & DevOps:** Git, GitHub, Docker, Postman, Vercel, Netlify
+
+## Selected Projects
+- **Telos Digital Ecommerce:** Next.js, React, TypeScript, Tailwind CSS, Redux — https://www.teloscart.website/
+- **Artisane - Craft Marketplace:** React, Node.js, Express.js, MongoDB — https://artisane-client.vercel.app/
+- **ZaDEX Logistics Platform:** React, Node.js, Express.js, MongoDB — https://zadex-puce.vercel.app
+- **Telos Digital Agency:** Next.js, React, TypeScript, Tailwind CSS, Framer Motion — https://telos-digital.vercel.app/
+- **ThreadView Forum:** PHP, MySQL, Bootstrap, JavaScript — https://thread-view-rust.vercel.app
+- **IoT Home Automation & Security:** Arduino, C++, IoT, Sensors — https://github.com/millathossain115/IOT-based-Home-Automation-Security-Control
+
+## Official Profiles
+- GitHub: https://github.com/millathossain115
+- LinkedIn: https://www.linkedin.com/in/millathossain115/
+- Facebook: https://www.facebook.com/millathossain115
